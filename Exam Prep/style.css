@@ -52,7 +52,6 @@ body {
   display: grid;
   gap: 1.5rem;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  /* experimental masonry behaviour */
   grid-template-rows: masonry;
 }
 
@@ -100,21 +99,7 @@ body {
   font-weight: 600;
 }
 
-/* Accessibility helper */
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* Responsive: under 1024px */
+/* Responsive under 1024px */
 
 @media (max-width: 1024px) {
   .page-header {
@@ -131,4 +116,3 @@ body {
     grid-template-rows: auto;
   }
 }
-

@@ -1,1 +1,134 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #222;
+}
+
+/* Header */
+
+.page-header {
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 1.5rem;
+  border-bottom: 2px solid #eee;
+}
+
+.logo {
+  width: 80px;
+  height: 80px;
+  background: #ccc;
+  display: block;
+}
+
+.main-nav {
+  justify-self: end;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.menu a {
+  text-decoration: none;
+  color: #000;
+  font-weight: 600;
+}
+
+/* Masonry grid */
+
+.masonry {
+  padding: 2rem 1rem;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  /* experimental masonry behaviour */
+  grid-template-rows: masonry;
+}
+
+/* Fallback if masonry is not supported */
+@supports not (grid-template-rows: masonry) {
+  .masonry {
+    grid-auto-rows: 1fr;
+  }
+}
+
+.card {
+  background: #f9f9f9;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  box-shadow: 0 0.1rem 0.3rem rgba(0, 0, 0, 0.12);
+}
+
+.card-title {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.card-media {
+  width: 100%;
+  height: 120px;
+  background: #d4d4d4;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  margin-bottom: 0.75rem;
+}
+
+.card-media.large {
+  height: 180px;
+}
+
+/* Footer */
+
+.page-footer {
+  text-align: center;
+  padding: 1.5rem;
+  background: #f3f3f3;
+  font-weight: 600;
+}
+
+/* Accessibility helper */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Responsive: under 1024px */
+
+@media (max-width: 1024px) {
+  .page-header {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .main-nav {
+    justify-self: center;
+  }
+
+  .masonry {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+}
 
